@@ -12,7 +12,12 @@ WORKDIR /code
 COPY . ./
 
 # Use old-releases for 21.04
-RUN printf "deb http://old-releases.ubuntu.com/ubuntu/ hirsute main restricted\ndeb http://old-releases.ubuntu.com/ubuntu/ hirsute-updates main restricted\ndeb http://old-releases.ubuntu.com/ubuntu/ hirsute universe\ndeb http://old-releases.ubuntu.com/ubuntu/ hirsute-updates universe\ndeb http://old-releases.ubuntu.com/ubuntu/ hirsute multiverse\ndeb http://old-releases.ubuntu.com/ubuntu/ hirsute-updates multiverse\ndeb http://old-releases.ubuntu.com/ubuntu/ hirsute-backports main restricted universe multiverse" > /etc/apt/sources.list
+RUN printf "deb http://old-releases.ubuntu.com/ubuntu hirsute main restricted universe multiverse\n\
+deb http://old-releases.ubuntu.com/ubuntu hirsute-updates main restricted universe multiverse\n\
+deb http://old-releases.ubuntu.com/ubuntu hirsute-backports main restricted universe multiverse\n\
+deb http://old-releases.ubuntu.com/ubuntu hirsute-security main restricted universe multiverse\n" \
+> /etc/apt/sources.list \
+ && apt-get -o Acquire::Retries=5 update
 
 # Run the build
 RUN bash configure.sh install
@@ -41,7 +46,12 @@ COPY --from=builder /code /code
 COPY --from=builder /usr/local /usr/local
 
 # Use old-releases for 21.04
-RUN printf "deb http://old-releases.ubuntu.com/ubuntu/ hirsute main restricted\ndeb http://old-releases.ubuntu.com/ubuntu/ hirsute-updates main restricted\ndeb http://old-releases.ubuntu.com/ubuntu/ hirsute universe\ndeb http://old-releases.ubuntu.com/ubuntu/ hirsute-updates universe\ndeb http://old-releases.ubuntu.com/ubuntu/ hirsute multiverse\ndeb http://old-releases.ubuntu.com/ubuntu/ hirsute-updates multiverse\ndeb http://old-releases.ubuntu.com/ubuntu/ hirsute-backports main restricted universe multiverse" > /etc/apt/sources.list
+RUN printf "deb http://old-releases.ubuntu.com/ubuntu hirsute main restricted universe multiverse\n\
+deb http://old-releases.ubuntu.com/ubuntu hirsute-updates main restricted universe multiverse\n\
+deb http://old-releases.ubuntu.com/ubuntu hirsute-backports main restricted universe multiverse\n\
+deb http://old-releases.ubuntu.com/ubuntu hirsute-security main restricted universe multiverse\n" \
+> /etc/apt/sources.list \
+ && apt-get -o Acquire::Retries=5 update
 
 # Install shared libraries that we depend on via APT, but *not*
 # the -dev packages to save space!
